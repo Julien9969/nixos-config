@@ -29,6 +29,5 @@
     # ./dash.nix
     ./filebrowser-quantum.nix
     # ./omni-tools.nix
-  #  ./cross-seed.nix
   ];
 }

@@ -1,8 +1,7 @@
 { config, pkgs, lib, ... }:
 
 {
-  # networking.useDHCP = false;
-  networking.nameservers = [ "9.9.9.9" ];
+  networking.nameservers = [ "8.8.8.8" ];
   networking.enableIPv6 = false;
 
   # Keep networkd: Proxmox writes the container's IP/gateway as networkd config.
@@ -32,7 +31,7 @@
     dnsovertls = "opportunistic";
     fallbackDns = [ "1.1.1.1" "8.8.8.8" ];
     extraConfig = ''
-      DNS=9.9.9.9 1.1.1.1
+      DNS=8.8.8.8 1.1.1.1
     '';
   };
 

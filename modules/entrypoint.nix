@@ -1,4 +1,4 @@
-{ config, lib, pkgs, secrets, ... }:
+{ config, lib, secrets, ... }:
 {
   imports = [
     ./services/docker
@@ -6,6 +6,8 @@
     ./services/jellyfin.nix
     ./services/servarr
     ./services/seerr
+    ./services/cross-seed.nix
+    ./services/couchdb.nix
     ./services/reverse-proxy.nix
     ./services/cockpit.nix
     ./services/qbittorrent-vpn.nix
@@ -16,6 +18,7 @@
     # ./services/netdata.nix
     # ./services/glances.nix
     ./services/paperless.nix
+    ./services/trilium.nix
     ./services/beszel.nix
     ./services/licence-server
 
@@ -98,15 +101,20 @@
   # };
   # config.services.myServices.playit.enable = true;
 
-  # # config.services.myServices.cross-seed = {
-  # #   enable = true;
-  # #   enableProxy = true;
-  # # };
-
   config.services.myServices.paperless = {
     enable = true;
     enableProxy = true;
     enableTika = true;
+  };
+
+  config.services.myServices.trilium = {
+    enable = true;
+    enableProxy = true;
+  };
+
+  config.services.myServices.couchdb = {
+    enable = false;
+    enableProxy = false;
   };
 
   config.services.myServices.restic-backup.enable-config = true;

@@ -61,6 +61,8 @@ in
         "${config.users.users.trizotto.home}/.config/sops/age/keys.txt"
         "${config.users.users.trizotto.home}/.ssh"
         "/etc/nixos"
+      ] ++ lib.optionals config.services.couchdb.enable [
+        config.services.couchdb.databaseDir
       ];
       exclude = [
         "**/.cache/**"
@@ -109,7 +111,11 @@ in
         "--keep-last 10"
       ];
 
+      backupPrepareCommand = lib.mkIf config.services.couchdb.enable
+        "${pkgs.systemd}/bin/systemctl stop couchdb.service";
       backupCleanupCommand = ''
+        ${lib.optionalString config.services.couchdb.enable
+          "${pkgs.systemd}/bin/systemctl start couchdb.service"}
         ${notify-discord.script}/bin/notify-discord backup-server
       '';
     };

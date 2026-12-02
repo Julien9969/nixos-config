@@ -18,6 +18,11 @@
       "restic_passwd" = {};
       "paperless_admin_password" = {};
       "beszel_agent_env_file" = {};
+      # "couchdb_admins" = {
+      #   owner = "couchdb";
+      #   group = "couchdb";
+      #   mode = "0400";
+      # };
       "tailscale_key" = {
         # owner = "root";
         # group = "root";
